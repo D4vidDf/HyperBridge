@@ -863,22 +863,22 @@
     <string name="charging_island_expanded_progress">Expanded progress bar</string>
     <string name="charging_island_expanded_progress_desc">Show a battery progress bar when the charging island is expanded.</string>
 
-    <string name="floating_setup_title" translatable="false">Floating notification setup</string>
-    <string name="floating_setup_settings_subtitle" translatable="false">Avoid duplicate native banners for selected apps</string>
-    <string name="floating_setup_intro" translatable="false">HyperBridge displays selected incoming notifications in the Island. The source app still owns sound, vibration, and its notification-center entry.</string>
-    <string name="floating_setup_limitation" translatable="false">To prevent duplicate heads-up popups, open each app’s system notification settings, disable its native floating notification, and confirm it below.</string>
-    <string name="floating_setup_alternative_title" translatable="false">Prefer native floating notifications?</string>
-    <string name="floating_setup_alternative_desc" translatable="false">You can keep native floating notifications enabled on your apps and instead turn off Heads-up Popup (Notificación Emergente) in HyperBridge Global Settings to avoid duplicate banners.</string>
-    <string name="floating_setup_no_apps_title" translatable="false">No bridged apps</string>
-    <string name="floating_setup_no_apps" translatable="false">Select apps from the Library first. This setup remains available later.</string>
-    <string name="floating_status_user_confirmed" translatable="false">User confirmed</string>
-    <string name="floating_status_needs_review" translatable="false">Needs review</string>
-    <string name="floating_status_not_required" translatable="false">Not required on this device</string>
-    <string name="floating_disabled_confirmation" translatable="false">I disabled floating notifications for this app</string>
-    <string name="open_notification_settings" translatable="false">Open notification settings</string>
-    <string name="settings_not_available" translatable="false">No compatible settings screen was found</string>
-    <string name="floating_setup_onboarding_title" translatable="false">Avoid duplicate floating banners</string>
-    <string name="floating_setup_onboarding_desc" translatable="false">After selecting apps, HyperBridge can take you directly to each app’s notification settings. This optional step never requires root, Shizuku, or ADB.</string>
+    <string name="floating_setup_title">Floating notification setup</string>
+    <string name="floating_setup_settings_subtitle">Avoid duplicate native banners for selected apps</string>
+    <string name="floating_setup_intro">HyperBridge displays selected incoming notifications in the Island. The source app still owns sound, vibration, and its notification-center entry.</string>
+    <string name="floating_setup_limitation">To prevent duplicate heads-up popups, open each app’s system notification settings, disable its native floating notification, and confirm it below.</string>
+    <string name="floating_setup_alternative_title">Prefer native floating notifications?</string>
+    <string name="floating_setup_alternative_desc">You can keep native floating notifications enabled on your apps and instead turn off Heads-up Popup (Notificación Emergente) in HyperBridge Global Settings to avoid duplicate banners.</string>
+    <string name="floating_setup_no_apps_title">No bridged apps</string>
+    <string name="floating_setup_no_apps">Select apps from the Library first. This setup remains available later.</string>
+    <string name="floating_status_user_confirmed">User confirmed</string>
+    <string name="floating_status_needs_review">Needs review</string>
+    <string name="floating_status_not_required">Not required on this device</string>
+    <string name="floating_disabled_confirmation">I disabled floating notifications for this app</string>
+    <string name="open_notification_settings">Open notification settings</string>
+    <string name="settings_not_available">No compatible settings screen was found</string>
+    <string name="floating_setup_onboarding_title">Avoid duplicate floating banners</string>
+    <string name="floating_setup_onboarding_desc">After selecting apps, HyperBridge can take you directly to each app’s notification settings. This optional step never requires root, Shizuku, or ADB.</string>
     <string name="floating_filter_all">All (%1$d)</string>
     <string name="floating_filter_needs_review">Needs review (%1$d)</string>
     <string name="floating_filter_confirmed">Confirmed (%1$d)</string>
@@ -887,49 +887,49 @@
     <string name="floating_setup_completed_all">All reviewed</string>
     <string name="floating_setup_progress_summary">%1$d of %2$d reviewed</string>
 
-    <string name="diagnostics_title" translatable="false">Diagnostics</string>
-    <string name="diagnostics_subtitle" translatable="false">Permissions, service health, and sanitized recent events</string>
-    <string name="diagnostic_selected_apps" translatable="false">Selected apps</string>
-    <string name="diagnostic_floating_review" translatable="false">Apps needing floating review</string>
-    <string name="diagnostic_active_islands" translatable="false">Active Islands</string>
-    <string name="diagnostic_last_classification" translatable="false">Last classification</string>
-    <string name="diagnostic_last_call_state" translatable="false">Last call state</string>
-    <string name="diagnostic_service" translatable="false">Service</string>
-    <string name="diagnostic_recent_events" translatable="false">Recent sanitized events</string>
-    <string name="diagnostic_privacy_note" translatable="false">Message text, caller details, and notification content are never stored in this log.</string>
-    <string name="copy" translatable="false">Copy</string>
-    <string name="bug_report" translatable="false">Bug report</string>
-    <string name="diagnostic_export_header" translatable="false">HyperBridge sanitized diagnostics</string>
-    <string name="connected" translatable="false">Connected</string>
-    <string name="disconnected" translatable="false">Disconnected</string>
-    <string name="granted" translatable="false">Granted</string>
-    <string name="not_granted" translatable="false">Not granted</string>
-    <string name="bug_report_include_diagnostics" translatable="false">Include Diagnostics &amp; Events</string>
-    <string name="bug_report_include_diagnostics_desc" translatable="false">Recent sanitized Island classifications and event history</string>
-    <string name="view_diagnostics" translatable="false">View Diagnostics</string>
-    <string name="diagnostic_section_service" translatable="false">Service &amp; Bridge State</string>
-    <string name="diagnostic_section_permissions" translatable="false">Permissions &amp; HyperOS Integration</string>
-    <string name="diagnostic_section_apps" translatable="false">Apps &amp; Floating Setup</string>
-    <string name="diagnostic_no_events" translatable="false">No recent events recorded</string>
-    <string name="diagnostic_no_events_desc" translatable="false">System and notification interactions will appear here in real time.</string>
-    <string name="diagnostic_copied_toast" translatable="false">Sanitized diagnostics copied to clipboard</string>
-    <string name="diagnostic_all_clear" translatable="false">All clear</string>
-    <string name="diagnostic_metric_review" translatable="false">Review</string>
-    <string name="diagnostic_service_active_desc" translatable="false">Active notification interceptor service</string>
-    <string name="diagnostic_service_disconnected_desc" translatable="false">Service disconnected</string>
-    <string name="diagnostic_active_islands_desc" translatable="false">Currently active Dynamic Island views</string>
-    <string name="diagnostic_active_count" translatable="false">%1$d active</string>
-    <string name="diagnostic_last_classification_desc" translatable="false">Latest intercepted notification category</string>
-    <string name="diagnostic_last_call_state_desc" translatable="false">Latest monitored call state</string>
-    <string name="diagnostic_last_custom_translator" translatable="false">Last custom translator</string>
-    <string name="diagnostic_last_custom_translator_desc" translatable="false">Latest applied custom translator</string>
-    <string name="bug_report_include_custom_translators" translatable="false">Include Custom Translators</string>
-    <string name="bug_report_include_custom_translators_desc" translatable="false">Sanitized configuration of installed custom translators</string>
-    <string name="diagnostic_selected_apps_desc" translatable="false">Applications enabled for Island display</string>
-    <string name="diagnostic_apps_count" translatable="false">%1$d apps</string>
-    <string name="diagnostic_floating_review_desc" translatable="false">Apps needing native floating banner disabled</string>
-    <string name="diagnostic_pending_count" translatable="false">%1$d pending</string>
-    <string name="diagnostic_reason_prefix" translatable="false">Reason: %1$s</string>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_subtitle">Permissions, service health, and sanitized recent events</string>
+    <string name="diagnostic_selected_apps">Selected apps</string>
+    <string name="diagnostic_floating_review">Apps needing floating review</string>
+    <string name="diagnostic_active_islands">Active Islands</string>
+    <string name="diagnostic_last_classification">Last classification</string>
+    <string name="diagnostic_last_call_state">Last call state</string>
+    <string name="diagnostic_service">Service</string>
+    <string name="diagnostic_recent_events">Recent sanitized events</string>
+    <string name="diagnostic_privacy_note">Message text, caller details, and notification content are never stored in this log.</string>
+    <string name="copy">Copy</string>
+    <string name="bug_report">Bug report</string>
+    <string name="diagnostic_export_header">HyperBridge sanitized diagnostics</string>
+    <string name="connected">Connected</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="granted">Granted</string>
+    <string name="not_granted">Not granted</string>
+    <string name="bug_report_include_diagnostics">Include Diagnostics &amp; Events</string>
+    <string name="bug_report_include_diagnostics_desc">Recent sanitized Island classifications and event history</string>
+    <string name="view_diagnostics">View Diagnostics</string>
+    <string name="diagnostic_section_service">Service &amp; Bridge State</string>
+    <string name="diagnostic_section_permissions">Permissions &amp; HyperOS Integration</string>
+    <string name="diagnostic_section_apps">Apps &amp; Floating Setup</string>
+    <string name="diagnostic_no_events">No recent events recorded</string>
+    <string name="diagnostic_no_events_desc">System and notification interactions will appear here in real time.</string>
+    <string name="diagnostic_copied_toast">Sanitized diagnostics copied to clipboard</string>
+    <string name="diagnostic_all_clear">All clear</string>
+    <string name="diagnostic_metric_review">Review</string>
+    <string name="diagnostic_service_active_desc">Active notification interceptor service</string>
+    <string name="diagnostic_service_disconnected_desc">Service disconnected</string>
+    <string name="diagnostic_active_islands_desc">Currently active Dynamic Island views</string>
+    <string name="diagnostic_active_count">%1$d active</string>
+    <string name="diagnostic_last_classification_desc">Latest intercepted notification category</string>
+    <string name="diagnostic_last_call_state_desc">Latest monitored call state</string>
+    <string name="diagnostic_last_custom_translator">Last custom translator</string>
+    <string name="diagnostic_last_custom_translator_desc">Latest applied custom translator</string>
+    <string name="bug_report_include_custom_translators">Include Custom Translators</string>
+    <string name="bug_report_include_custom_translators_desc">Sanitized configuration of installed custom translators</string>
+    <string name="diagnostic_selected_apps_desc">Applications enabled for Island display</string>
+    <string name="diagnostic_apps_count">%1$d apps</string>
+    <string name="diagnostic_floating_review_desc">Apps needing native floating banner disabled</string>
+    <string name="diagnostic_pending_count">%1$d pending</string>
+    <string name="diagnostic_reason_prefix">Reason: %1$s</string>
     <string name="diagnostic_permissions_granted_title">Permissions &amp; Health</string>
     <string name="diagnostic_permissions_granted_desc">All permissions and background services are configured properly</string>
     <string name="diagnostic_permissions_action_desc">Tap to review and configure missing permissions or services</string>
@@ -1443,8 +1443,8 @@
 
     <!-- Raw Param V2 Strings -->
     <string name="translator_raw_param_badge" translatable="false">Developer Raw Param V2</string>
-    <string name="translator_raw_param_banner_title" translatable="false">Direct JSON Island Template</string>
-    <string name="translator_raw_param_banner_desc" translatable="false">This translator uses a developer-defined raw param_v2 structure with custom variables and actions. Layout, compact pill, progress, and actions are managed within the raw template.</string>
+    <string name="translator_raw_param_banner_title">Direct JSON Island Template</string>
+    <string name="translator_raw_param_banner_desc">This translator uses a developer-defined raw param_v2 structure with custom variables and actions. Layout, compact pill, progress, and actions are managed within the raw template.</string>
 
     <!-- Island Templates (Phase 4, #272) -->
     <string name="island_template_boarding">Template 9: Boarding Pass</string>
@@ -1462,33 +1462,33 @@
     <string name="island_template_desc_courier">A parcel moving through its delivery steps, with a tracking button.</string>
     <string name="island_template_desc_media">Compact now-playing island for media notifications.</string>
 
-    <string name="island_template_sample_weather_nav_title" translatable="false">Turn right onto Gran Vía</string>
-    <string name="island_template_sample_weather_nav_text" translatable="false">450 m · 12 min to arrival</string>
-    <string name="island_template_sample_weather_nav_highlight" translatable="false">450 m</string>
-    <string name="island_template_sample_payment_title" translatable="false">Your verification code</string>
-    <string name="island_template_sample_payment_text" translatable="false">Never share this code with anyone</string>
+    <string name="island_template_sample_weather_nav_title">Turn right onto Gran Vía</string>
+    <string name="island_template_sample_weather_nav_text">450 m · 12 min to arrival</string>
+    <string name="island_template_sample_weather_nav_highlight">450 m</string>
+    <string name="island_template_sample_payment_title">Your verification code</string>
+    <string name="island_template_sample_payment_text">Never share this code with anyone</string>
     <string name="island_template_sample_payment_highlight" translatable="false">418 302</string>
     <string name="island_template_sample_call_title" translatable="false">Alex Moreno</string>
-    <string name="island_template_sample_call_text" translatable="false">Incoming call</string>
-    <string name="island_template_sample_delivery_title" translatable="false">Your order is on the way</string>
-    <string name="island_template_sample_delivery_text" translatable="false">Picked up · 2 stops away</string>
-    <string name="island_template_sample_delivery_highlight" translatable="false">8 min</string>
-    <string name="island_template_sample_queue_title" translatable="false">Table for two</string>
-    <string name="island_template_sample_queue_text" translatable="false">3 groups ahead of you</string>
-    <string name="island_template_sample_queue_highlight" translatable="false">~15 min</string>
-    <string name="island_template_sample_parking_title" translatable="false">Parking · Level 2</string>
-    <string name="island_template_sample_parking_text" translatable="false">Bay 114 · 2.40 € so far</string>
+    <string name="island_template_sample_call_text">Incoming call</string>
+    <string name="island_template_sample_delivery_title">Your order is on the way</string>
+    <string name="island_template_sample_delivery_text">Picked up · 2 stops away</string>
+    <string name="island_template_sample_delivery_highlight">8 min</string>
+    <string name="island_template_sample_queue_title">Table for two</string>
+    <string name="island_template_sample_queue_text">3 groups ahead of you</string>
+    <string name="island_template_sample_queue_highlight">~15 min</string>
+    <string name="island_template_sample_parking_title">Parking · Level 2</string>
+    <string name="island_template_sample_parking_text">Bay 114 · 2.40 € so far</string>
     <string name="island_template_sample_transfer_title" translatable="false">holidays-2026.zip</string>
-    <string name="island_template_sample_transfer_text" translatable="false">Downloading · 128 MB of 200 MB</string>
-    <string name="island_template_sample_promo_title" translatable="false">Save 15 € on your next order</string>
-    <string name="island_template_sample_promo_text" translatable="false">Ends tonight at midnight</string>
+    <string name="island_template_sample_transfer_text">Downloading · 128 MB of 200 MB</string>
+    <string name="island_template_sample_promo_title">Save 15 € on your next order</string>
+    <string name="island_template_sample_promo_text">Ends tonight at midnight</string>
     <string name="island_template_sample_promo_highlight" translatable="false">HYPER15</string>
     <string name="island_template_sample_boarding_title" translatable="false">IB3721 to Barcelona</string>
-    <string name="island_template_sample_boarding_text" translatable="false">Gate B14 · Seat 12A</string>
-    <string name="island_template_sample_boarding_highlight" translatable="false">Boarding 18:40</string>
-    <string name="island_template_sample_courier_title" translatable="false">Parcel out for delivery</string>
-    <string name="island_template_sample_courier_text" translatable="false">Left the local depot</string>
-    <string name="island_template_sample_courier_highlight" translatable="false">Today</string>
+    <string name="island_template_sample_boarding_text">Gate B14 · Seat 12A</string>
+    <string name="island_template_sample_boarding_highlight">Boarding 18:40</string>
+    <string name="island_template_sample_courier_title">Parcel out for delivery</string>
+    <string name="island_template_sample_courier_text">Left the local depot</string>
+    <string name="island_template_sample_courier_highlight">Today</string>
     <string name="island_template_sample_media_title" translatable="false">Never Gonna Give You Up</string>
     <string name="island_template_sample_media_text" translatable="false">Rick Astley</string>
 
