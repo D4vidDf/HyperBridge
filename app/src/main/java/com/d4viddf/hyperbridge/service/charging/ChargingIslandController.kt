@@ -271,8 +271,7 @@ class ChargingIslandController(
             .addExtras(data.resources)
             .build()
         notification.extras.putString("miui.focus.param", data.jsonParam)
-        if (notificationPosted) NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
-        else ShizukuManager.notifyInPlace(context, NOTIFICATION_ID, notification)
+        ShizukuManager.notifyInPlace(context, NOTIFICATION_ID, notification)
         shownState = state
         notificationPosted = true
         setReportedActive(true)
