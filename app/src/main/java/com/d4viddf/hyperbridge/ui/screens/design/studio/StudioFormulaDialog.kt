@@ -80,6 +80,7 @@ val FORMULA_TOKEN_CATALOG: Map<FormulaTokenCategory, List<FormulaTokenItem>> = m
         FormulaTokenItem("{notif.text}", "Content", "Review in 15 mins"),
         FormulaTokenItem("{notif.progress}", "Progress (0..100)", "64"),
         FormulaTokenItem("{notif.package}", "Package name", "com.google.android.calendar"),
+        FormulaTokenItem("{action.0.title}", "First notification action title", "Open"),
         FormulaTokenItem("{media.progress}", "Media Progress (0..100)", "45"),
         FormulaTokenItem("{media.track}", "Media Track", "Midnight City"),
         FormulaTokenItem("{media.artist}", "Media Artist", "M83"),

@@ -83,10 +83,11 @@ class WidgetVariableEngine {
             }
             else -> {
                 val parts = token.split(".")
-                if (parts.size == 3 && parts[0] == "source") {
-                    ctx.sourceLookup(parts[1], parts[2])
-                } else {
-                    null
+                when {
+                    parts.size == 3 && parts[0] == "source" -> ctx.sourceLookup(parts[1], parts[2])
+                    parts.size == 3 && parts[0] == "action" && parts[2] == "title" ->
+                        parts[1].toIntOrNull()?.let { ctx.notificationActionTitles.getOrNull(it) }
+                    else -> null
                 }
             }
         }

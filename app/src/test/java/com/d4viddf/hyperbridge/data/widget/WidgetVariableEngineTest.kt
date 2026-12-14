@@ -15,6 +15,15 @@ class WidgetVariableEngineTest {
     }
 
     @Test
+    fun resolvesNotificationActionTitlesByIndex() {
+        val ctx = VariableContext(notificationActionTitles = listOf("Curtir", "Avançar"))
+        assertEquals("Ação: Curtir", engine.resolve("Ação: {action.0.title}", ctx))
+        assertEquals("Avançar", engine.resolve("{action.1.title}", ctx))
+        assertEquals("|", engine.resolve("{action.2.title}|{action.invalid.title}", ctx))
+        assertEquals("", engine.resolve("{action.0.title}", VariableContext()))
+    }
+
+    @Test
     fun resolvesDeviceAndTimeTokens() {
         val ctx = VariableContext(deviceBatteryPercent = 77, timeNowFormatted = "10:30")
         assertEquals("77% at 10:30", engine.resolve("{device.battery}% at {time.now}", ctx))
