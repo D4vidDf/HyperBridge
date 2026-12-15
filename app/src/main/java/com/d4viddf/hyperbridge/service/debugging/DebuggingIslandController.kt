@@ -193,8 +193,7 @@ class DebuggingIslandController(
             .addExtras(data.resources)
             .build()
         notification.extras.putString("miui.focus.param", data.jsonParam)
-        if (shownState != null) NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
-        else ShizukuManager.notifyInPlace(context, NOTIFICATION_ID, notification)
+        ShizukuManager.notifyInPlace(context, NOTIFICATION_ID, notification)
         shownState = state
         setReportedActive(true)
     }
