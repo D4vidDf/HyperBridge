@@ -46,6 +46,8 @@
     <string name="permanent_island_screen_desc">Muestra una cápsula de Dynamic Island permanente cuando no hay notificaciones activas.</string>
     <string name="permanent_island_width">Ancho de la Isla</string>
     <string name="permanent_island_hide_landscape">Ocultar en Horizontal</string>
+    <string name="permanent_island_lockscreen">Mostrar en la pantalla de bloqueo</string>
+    <string name="permanent_island_lockscreen_desc">Mantiene la cápsula visible con el móvil bloqueado. Probado en HyperOS 4; puede no aparecer con la pantalla siempre activa.</string>
     <string name="group_about">Sobre la aplicación</string>
     <string name="special_thanks">Agradecimientos especiales</string>
     <string name="xmsf_workaround_credit_title">Solución alternativa XMSF</string>

@@ -190,4 +190,8 @@ class HyperIslandProtocolExtensionsTest {
         assertEquals(65_000L, timer["timerSystemCurrent"].asLong)
         assertEquals(true, digitInfo["showHighlightColor"].asBoolean)
     }
+
+    @Test(expected = IllegalArgumentException::class) fun rejectsNegativeProperty() {
+        HyperIslandProtocolOptions(islandProperty = -1)
+    }
 }
