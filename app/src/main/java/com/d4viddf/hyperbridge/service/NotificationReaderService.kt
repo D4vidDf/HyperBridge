@@ -2978,6 +2978,7 @@ class NotificationReaderService : NotificationListenerService() {
         if (::debuggingIslandController.isInitialized) debuggingIslandController.stop()
         if (::privacyIndicatorIslandController.isInitialized) privacyIndicatorIslandController.stop()
         if (::systemToggleIslandController.isInitialized) systemToggleIslandController.stop()
+        if (::permanentIslandManager.isInitialized) permanentIslandManager.stop()
         unregisterReceiver(systemReceiver)
         unregisterReceiver(islandClickReceiver)
         syncJob?.cancel()

@@ -937,6 +937,7 @@ class AppPreferences internal constructor(
     private val SHOW_PERMANENT_ISLAND = "show_permanent_island"
     private val PERMANENT_ISLAND_WIDTH = "permanent_island_width"
     private val HIDE_PERMANENT_ISLAND_LANDSCAPE = "hide_permanent_island_landscape"
+    private val PERMANENT_ISLAND_ON_LOCKSCREEN = "permanent_island_on_lockscreen"
 
     val isPermanentIslandEnabledFlow: Flow<Boolean> = dao.getSettingFlow(SHOW_PERMANENT_ISLAND)
         .map { it?.toBoolean() ?: false }
@@ -945,6 +946,9 @@ class AppPreferences internal constructor(
         .map { it?.toIntOrNull() ?: 0 }
 
     val hidePermanentIslandLandscapeFlow: Flow<Boolean> = dao.getSettingFlow(HIDE_PERMANENT_ISLAND_LANDSCAPE)
+        .map { it?.toBoolean() ?: false }
+
+    val permanentIslandOnLockscreenFlow: Flow<Boolean> = dao.getSettingFlow(PERMANENT_ISLAND_ON_LOCKSCREEN)
         .map { it?.toBoolean() ?: false }
 
     suspend fun setPermanentIslandEnabled(value: Boolean) {
@@ -957,6 +961,10 @@ class AppPreferences internal constructor(
 
     suspend fun setHidePermanentIslandLandscape(value: Boolean) {
         save(HIDE_PERMANENT_ISLAND_LANDSCAPE, value.toString())
+    }
+
+    suspend fun setPermanentIslandOnLockscreen(value: Boolean) {
+        save(PERMANENT_ISLAND_ON_LOCKSCREEN, value.toString())
     }
 
     fun hidePermanentIslandLandscapeSync(): Boolean {

@@ -318,6 +318,16 @@ class IslandUpdateResolverTest {
     }
 
     @Test
+    fun permanentIslandHoldsTheCutoutOnTheKeyguardWhileOtherIslandsRun() {
+        // HyperOS hides other islands at the cutout on the keyguard, so yielding leaves it empty.
+        assertTrue(PermanentIslandVisibilityPolicy.desiredActive(true, 1, false, false, false, keepOnKeyguard = true))
+        assertTrue(PermanentIslandVisibilityPolicy.desiredActive(true, 0, true, false, false, keepOnKeyguard = true))
+        // Still disabled, and still respects the landscape preference.
+        assertFalse(PermanentIslandVisibilityPolicy.desiredActive(false, 0, false, false, false, keepOnKeyguard = true))
+        assertFalse(PermanentIslandVisibilityPolicy.desiredActive(true, 1, false, true, true, keepOnKeyguard = true))
+    }
+
+    @Test
     fun internalReplacementMarksBothOldAndNewBridgeIdsDuringTransition() {
         val registry = InternalBridgeReplacementRegistry(ttlMs = 1000L, maxEntries = 10)
         val oldBridgeId = 1000
