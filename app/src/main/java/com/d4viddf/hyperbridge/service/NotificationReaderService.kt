@@ -201,6 +201,15 @@ class NotificationReaderService : NotificationListenerService() {
 
     private val MAX_ISLANDS = 9
     private val WIDGET_ID_BASE = 9000
+    // Widget notifications are WIDGET_ID_BASE + an AppWidgetHost id (small, sequential).
+    // Bridge ids are String.hashCode() values, so roughly half of them are >= WIDGET_ID_BASE:
+    // a plain ">= WIDGET_ID_BASE" check mistakes those islands for widgets.
+    private fun isWidgetNotificationId(id: Int): Boolean =
+        id >= WIDGET_ID_BASE && id < WIDGET_ID_BASE + 100_000
+
+    // pkg|group of messaging groups whose child we just removed. The app's group summary
+    // arrives right after and must not become a second island once its child is gone.
+    private val recentlyBridgedGroups = ConcurrentHashMap<String, Long>()
     // Negative so these ids can never hit the >= WIDGET_ID_BASE branch in onNotificationRemoved
     private val WATCH_RELAY_ID_BASE = -20000
     private var watchRelaySlot = 0
@@ -695,7 +704,11 @@ class NotificationReaderService : NotificationListenerService() {
                 }
             }
 
-            if (intentionallyRemovedKeys.remove(notifKey) != null) {
+            // Only a removal we actually performed counts as intentional. If the source app
+            // removes it itself (e.g. an ongoing backup notification we were not allowed to
+            // cancel), the island must still follow the source.
+            val wasIntentional = intentionallyRemovedKeys.remove(notifKey) != null
+            if (wasIntentional && reason == REASON_LISTENER_CANCEL) {
                 DynamicTranslator.forgetFirstSeen(notifKey)
                 return
             }
@@ -724,7 +737,7 @@ class NotificationReaderService : NotificationListenerService() {
                 // Our own cancel() calls (updates, timeouts, Shizuku workarounds) are noise; anything
                 // else means the user or the system took the island away, which is exactly what a
                 // "my island vanished" bug report needs to show.
-                if (reason != REASON_APP_CANCEL && notifId < WIDGET_ID_BASE) {
+                if (reason != REASON_APP_CANCEL && !isWidgetNotificationId(notifId)) {
                     val removedIsland = reverseTranslations[notifId]?.let { key -> activeIslands[key] }
                     DiagnosticsStore.record(
                         removedIsland?.type?.name ?: "BRIDGE",
@@ -737,7 +750,7 @@ class NotificationReaderService : NotificationListenerService() {
                     return
                 }
 
-                if (notifId >= WIDGET_ID_BASE) {
+                if (isWidgetNotificationId(notifId)) {
                     val widgetId = notifId - WIDGET_ID_BASE
                     dismissedWidgetIds.add(widgetId)
                     activeWidgets.remove(widgetId)
@@ -865,6 +878,72 @@ class NotificationReaderService : NotificationListenerService() {
         }
     }
 
+    /**
+     * Removes the source notification the island replaces, plus its group summary when the
+     * summary would otherwise be left alone in the shade (WhatsApp, Telegram, Instagram DMs).
+     * Every key is registered as intentional so onNotificationRemoved does not tear the island down.
+     */
+    private fun removeOriginalSource(sourceKey: String) {
+        val now = System.currentTimeMillis()
+        try {
+            val current = try { activeNotifications } catch (_: Exception) { null }
+            val target = current?.find { it.key == sourceKey }
+            val keys = mutableListOf(sourceKey)
+            target?.notification?.group?.let { group ->
+                recentlyBridgedGroups["${target.packageName}|$group"] = now
+            }
+            if (current != null && target?.groupKey != null) {
+                val others = current.filter {
+                    it.packageName == target.packageName &&
+                        it.groupKey == target.groupKey &&
+                        it.key != sourceKey
+                }
+                if (others.isNotEmpty() &&
+                    others.all { (it.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0 }
+                ) {
+                    keys += others.map { it.key }
+                }
+            }
+            // Android ignores listener cancels of ongoing / no-clear notifications (for example
+            // WhatsApp's chat backup). Don't mark those as removed by us.
+            val cancellable = keys.filter { key ->
+                val flags = current?.find { it.key == key }?.notification?.flags ?: 0
+                (flags and (Notification.FLAG_ONGOING_EVENT or Notification.FLAG_NO_CLEAR)) == 0
+            }
+            cancellable.forEach { intentionallyRemovedKeys[it] = now }
+            cancellable.forEach { cancelNotification(it) }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error removing original notification", e)
+        }
+    }
+
+    /**
+     * Called after the user ran a background action (mark as read, archive...) from an island.
+     * Closes that island and the source notification if it is still there. Progress, call,
+     * media and navigation islands keep running: their actions do not end them.
+     */
+    fun dismissIslandAfterAction(sourceKey: String) {
+        serviceScope.launch {
+            notificationLifecycleMutex.withLock {
+                val logicalKey = sourceToLogicalKeys[sourceKey] ?: sourceKey
+                val island = activeIslands[logicalKey] ?: return@withLock
+                if (island.type != NotificationType.MESSAGE && island.type != NotificationType.STANDARD) {
+                    return@withLock
+                }
+                Log.d(TAG, "${island.type} REMOVE after island action bridgeId=${island.id}")
+                timeoutJobs.remove(logicalKey)?.cancel()
+                if (isSourceNotificationActive(sourceKey)) {
+                    intentionallyRemovedKeys[sourceKey] = System.currentTimeMillis()
+                    cancelNotification(sourceKey)
+                }
+                try {
+                    NotificationManagerCompat.from(this@NotificationReaderService).cancel(island.id)
+                } catch (_: Exception) {}
+                cleanupCache(logicalKey)
+            }
+        }
+    }
+
     private fun cancelSourceNotification(targetKey: String) {
         try {
             val currentNotifications = try {
@@ -937,11 +1016,18 @@ class NotificationReaderService : NotificationListenerService() {
     ) {
         // 1. Remove original if enabled (EXCEPT for Media and Call)
         if (config.removeOriginalNotification == true && type != NotificationType.MEDIA && type != NotificationType.CALL) {
-            if (sbn != null && !isLiveUpdate && (type == NotificationType.MESSAGE || type == NotificationType.STANDARD)) {
+            // The watch relay stands in for a source we are about to remove. Ongoing / no-clear
+            // sources can't be removed, so a relay would only add a duplicate to the shade.
+            val sourceRemovable = sbn != null &&
+                (sbn.notification.flags and (Notification.FLAG_ONGOING_EVENT or Notification.FLAG_NO_CLEAR)) == 0
+            if (sbn != null && sourceRemovable && !isLiveUpdate &&
+                (type == NotificationType.MESSAGE || type == NotificationType.STANDARD)
+            ) {
                 postWatchRelayNotification(sbn, title, text)
             }
-            intentionallyRemovedKeys[originalKey] = System.currentTimeMillis()
-            cancelNotification(originalKey)
+            // originalKey may be a logical id (messaging families). cancelNotification() needs
+            // the real StatusBarNotification key, otherwise Android silently ignores the call.
+            removeOriginalSource(sbn?.key ?: originalKey)
         }
 
         // 2. Lifecycle timeout using user-configured timeout
@@ -1806,6 +1892,23 @@ class NotificationReaderService : NotificationListenerService() {
                 }
             }
 
+            // The same source can be re-classified between updates (WhatsApp's backup is first
+            // a plain "preparing" notification, then a progress one). The new type resolves to a
+            // different logical id, so retire the island the old classification left behind.
+            sourceToLogicalKeys[sbn.key]?.let { oldLogicalId ->
+                val oldIsland = activeIslands[oldLogicalId]
+                if (oldLogicalId != effectiveKey && oldIsland != null &&
+                    oldIsland.sourceKey == sbn.key && oldIsland.type != type
+                ) {
+                    Log.d(TAG, "RECLASSIFIED ${oldIsland.type} -> $type, retiring bridgeId=${oldIsland.id}")
+                    timeoutJobs.remove(oldLogicalId)?.cancel()
+                    try {
+                        NotificationManagerCompat.from(this).cancel(oldIsland.id)
+                    } catch (_: Exception) {}
+                    cleanupCache(oldLogicalId)
+                }
+            }
+
             sourceToLogicalKeys[sbn.key] = effectiveKey
             removalJobs[effectiveKey]?.cancel()
             removalJobs.remove(effectiveKey)
@@ -2198,7 +2301,12 @@ class NotificationReaderService : NotificationListenerService() {
                 suppressContentIntent = isSavedScreenRecording,
                 lockscreenVisibility = bridgeVisibility,
                 fallbackTitle = effectiveTitle,
-                fallbackText = effectiveText
+                fallbackText = effectiveText,
+                systemTimeoutMs = if ((type == NotificationType.MESSAGE || type == NotificationType.STANDARD ||
+                            isSavedScreenRecording)
+                ) {
+                    IslandTimeoutPolicy.durationMillis(finalConfig.timeout)?.plus(3_000L)
+                } else null
             )
 
             expiredIslands.acceptNewGeneration(
@@ -2514,7 +2622,8 @@ class NotificationReaderService : NotificationListenerService() {
         suppressContentIntent: Boolean = false,
         lockscreenVisibility: Int? = null,
         fallbackTitle: String = "",
-        fallbackText: String = ""
+        fallbackText: String = "",
+        systemTimeoutMs: Long? = null
     ) {
         val hasPermission = com.d4viddf.hyperbridge.util.XiaomiNotificationHelper.hasFocusPermission(this)
         // Only visible where the Island is not drawn (#485); see IslandFallbackContentPolicy.
@@ -2529,6 +2638,9 @@ class NotificationReaderService : NotificationListenerService() {
             .setOngoing(true)
             .setAutoCancel(false)
             .setOnlyAlertOnce(shouldAlertOnce)
+        // Safety net: the in-process timeout job is lost when HyperOS freezes or kills the
+        // process, so let the system retire the island too.
+        systemTimeoutMs?.let { builder.setTimeoutAfter(it) }
         if (showsSourceContent) {
             builder.setContentTitle(fallbackTitle.ifBlank { getCachedAppLabel(sbn.packageName) })
                 .setContentText(fallbackText)
@@ -2755,6 +2867,10 @@ class NotificationReaderService : NotificationListenerService() {
                     } == true
                 } catch (_: Exception) { false }
                 if (hasLiveChild) return true
+                // The child was live a moment ago but we removed it ourselves
+                // ("remove original notification"): the summary is still a duplicate.
+                val bridgedAt = recentlyBridgedGroups["$pkg|$group"]
+                if (bridgedAt != null && System.currentTimeMillis() - bridgedAt < 30_000L) return true
             }
         }
 
@@ -2934,7 +3050,7 @@ class NotificationReaderService : NotificationListenerService() {
                     if (id == DebuggingIslandController.NOTIFICATION_ID) continue
                     if (id == PrivacyIndicatorIslandController.NOTIFICATION_ID) continue
                     if (id == SystemToggleIslandController.NOTIFICATION_ID) continue
-                    if (id >= WIDGET_ID_BASE) continue
+                    if (isWidgetNotificationId(id)) continue
                     if (id in (WATCH_RELAY_ID_BASE - 0x0F)..WATCH_RELAY_ID_BASE) continue
                     if ((sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0) continue
                     if (reverseTranslations.containsKey(id)) continue
