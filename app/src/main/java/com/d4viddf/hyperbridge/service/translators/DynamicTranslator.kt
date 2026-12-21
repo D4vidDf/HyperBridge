@@ -1320,7 +1320,7 @@ class DynamicTranslator(
                 key = key,
                 title = action.title?.toString() ?: "",
                 icon = null,
-                pendingIntent = action.actionIntent,
+                pendingIntent = com.d4viddf.hyperbridge.receiver.IslandActionReceiver.wrap(context, action.actionIntent, sbn.key, key),
                 actionIntentType = 1,
                 actionBgColor = null,
                 titleColor = "#FFFFFF"
@@ -1343,7 +1343,7 @@ class DynamicTranslator(
                             key = key,
                             title = act.label ?: notifAction.title?.toString() ?: "",
                             icon = null,
-                            pendingIntent = notifAction.actionIntent,
+                            pendingIntent = com.d4viddf.hyperbridge.receiver.IslandActionReceiver.wrap(context, notifAction.actionIntent, sbn.key, notifAction.actionIntent.hashCode().toString()),
                             actionIntentType = 1,
                             actionBgColor = null,
                             titleColor = "#FFFFFF"
@@ -1725,7 +1725,7 @@ class DynamicTranslator(
                             key = uniqueKey,
                             title = if (slot.displayMode == com.d4viddf.hyperbridge.models.translator.ActionDisplayMode.ICON_ONLY) "" else label,
                             icon = actionIcon,
-                            pendingIntent = notifAction.actionIntent,
+                            pendingIntent = com.d4viddf.hyperbridge.receiver.IslandActionReceiver.wrap(context, notifAction.actionIntent, sbn.key, notifAction.actionIntent.hashCode().toString()),
                             actionIntentType = 1,
                             actionBgColor = actionBgHex,
                             titleColor = "#FFFFFF"
@@ -1756,7 +1756,7 @@ class DynamicTranslator(
                                 key = uniqueKey,
                                 title = if (slot.displayMode == com.d4viddf.hyperbridge.models.translator.ActionDisplayMode.ICON_ONLY) "" else label,
                                 icon = actionIcon,
-                                pendingIntent = notifAction.actionIntent,
+                                pendingIntent = com.d4viddf.hyperbridge.receiver.IslandActionReceiver.wrap(context, notifAction.actionIntent, sbn.key, notifAction.actionIntent.hashCode().toString()),
                                 actionIntentType = 1,
                                 actionBgColor = null,
                                 titleColor = "#FFFFFF"
