@@ -440,7 +440,7 @@ abstract class BaseTranslator(
                     sbn.notification.contentIntent ?: androidAction.actionIntent
                 }
             } else {
-                androidAction.actionIntent
+                com.d4viddf.hyperbridge.receiver.IslandActionReceiver.wrap(context, androidAction.actionIntent, sbn.key, uniqueKey)
             }
 
             val appliedBgColor = if (effectiveMode == ActionDisplayMode.TEXT) null else finalBgColorHex

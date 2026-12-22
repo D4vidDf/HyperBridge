@@ -178,6 +178,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".receiver.IslandActionReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".receiver.ScreenRecordingActionReceiver"
             android:exported="false" />
 
